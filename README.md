@@ -111,12 +111,3 @@ util/                enums (PLAY/PAUSE/SEEK…) and helpers
 - Correct for each client's latency using RTT measured with ping/pong frames
 
 ---
-
-## Resume bullet points
-
-> **CoWatch: Real-Time Synchronized Video Streaming Platform** · *Go, WebSockets, PostgreSQL, Cloudflare R2 (S3), FFmpeg*
-> - Built a Go backend where the server keeps one playback clock for each room and sends it over WebSockets every 500 ms, so all viewers stay in sync on PLAY, PAUSE and SEEK and late joiners catch up automatically.
-> - Wrote a concurrent room engine with a goroutine for each client, mutex-protected shared state, context-based shutdown of each room, and automatic cleanup of dead connections and empty rooms.
-> - Moved video uploads off the API server by issuing 15-minute S3 presigned URLs, so clients upload straight to Cloudflare R2.
-> - Built an FFmpeg pipeline that transcodes uploads into adaptive-bitrate HLS (720p and 480p, 2-second segments) on NVIDIA NVENC, with a CPU (`libx264`) fallback.
-> - Structured the service in layers (handler, service, domain) with typed errors and central handling, JWT middleware, GORM/PostgreSQL, and graceful shutdown.
