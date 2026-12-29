@@ -1,4 +1,4 @@
-# CoWatch Server (StreamRoom)
+# CoWatch Server
 
 **A real-time watch-party backend in Go.** Users create a room, upload a video straight to cloud object storage, and everyone in the room stays on the same frame. The server owns a single playback clock for each room and pushes it to every client over WebSockets.
 
